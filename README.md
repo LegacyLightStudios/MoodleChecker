@@ -3,6 +3,11 @@
 Checks your marked Moodle courses and e-mails you what is due and what changed.
 Settings, token and snapshot live in `data/` (and `.env`). Never commit them.
 
+## Requirements
+
+    a free (or paid) resend account
+    a moodle login from the DHBW
+
 ## Install (Linux server with Docker)
 
     git clone https://github.com/LegacyLightStudios/MoodleChecker.git /opt/moodle-overview
@@ -16,7 +21,7 @@ After an update: `git pull`, then `docker compose build`.
 `data/.moodle_overview/moodle_url` is one line with the Moodle address.
 `data/.moodle_overview/notify.json`:
 
-    {"language": "en", "email": {"api_key": "re_...", "to": "you@example.com"}}
+    {"language": "en", "email": {"api_key": "re_...", "to": "your_resend_account_email_address@example.com"}}
 
 ## Other commands
 
