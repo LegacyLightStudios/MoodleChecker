@@ -32,7 +32,7 @@ data, it never changes anything. It runs in a Docker container on your Linux ser
 
 ## Install
 
-    git clone <your-repo-url> /opt/moodle-overview
+    git clone https://github.com/LegacyLightStudios/MoodleChecker.git /opt/moodle-overview
     cd /opt/moodle-overview
     ./install.sh
 
