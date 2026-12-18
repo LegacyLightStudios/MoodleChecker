@@ -1,6 +1,6 @@
 # Moodle overview
 
-Checks your starred Moodle courses and e-mails you what is due and what changed.
+Checks your marked Moodle courses and e-mails you what is due and what changed.
 Settings, token and snapshot live in `data/` (and `.env`). Never commit them.
 
 ## Install (Linux server with Docker)
