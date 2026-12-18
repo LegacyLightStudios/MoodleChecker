@@ -9,6 +9,8 @@ Nothing else is changed. You can also create these files by hand.
 """
 import getpass, sys
 
+import requests
+
 from moodle_overview import HOME, load, save_private
 
 
@@ -47,10 +49,25 @@ def main():
 
     if yes("Log in to Moodle and fetch the token now?"):
         from get_token import get_token
-        tokens = load(HOME / "token.json")
-        tokens[url] = get_token(url)
-        save_private(HOME / "token.json", tokens)
-        print("Token saved.")
+        token = None
+        while token is None:
+            try:
+                token = get_token(url)
+            except SystemExit as e:  # get_token reports problems this way
+                problem = e.code if isinstance(e.code, str) else "Login failed."
+            except requests.RequestException as e:
+                problem = f"Connection problem: {type(e).__name__}"
+            if token is None:
+                print(f"\n{problem}")
+                if not yes("Try again?"):
+                    break
+        if token:
+            tokens = load(HOME / "token.json")
+            tokens[url] = token
+            save_private(HOME / "token.json", tokens)
+            print("Token saved.")
+        else:
+            print("No token saved. Later: docker compose run --rm moodle python get_token.py")
     print(f"Setup finished. Files are in {HOME}")
 
 

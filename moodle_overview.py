@@ -39,6 +39,16 @@ def load(path):
         return {}
 
 
+def default_url():
+    """MOODLE_URL from the environment, else the one saved by setup.py."""
+    if os.environ.get("MOODLE_URL"):
+        return os.environ["MOODLE_URL"]
+    try:
+        return (HOME / "moodle_url").read_text(encoding="utf-8").strip() or None
+    except FileNotFoundError:
+        return None
+
+
 def flatten(params, prefix=""):
     """{'courseids': [5]} -> {'courseids[0]': 5}, the format Moodle expects."""
     out = {}
@@ -272,11 +282,16 @@ def print_report(r):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--url", required=True)
+    p.add_argument("--url", default=default_url(),
+                   help="Moodle address (default: MOODLE_URL or saved by setup.py)")
     p.add_argument("--days", type=int, default=7)
     p.add_argument("--token")
     p.add_argument("--json", action="store_true", help="output for notify.py")
+    p.add_argument("--no-save", action="store_true",
+                   help="do not update the snapshot (repeatable tests)")
     args = p.parse_args()
+    if not args.url:
+        sys.exit("No Moodle address. Use --url, set MOODLE_URL or run setup.py.")
     base = args.url.rstrip("/")
     if not base.startswith("https://"):
         sys.exit("Use an https:// address, otherwise your password is exposed.")
@@ -373,7 +388,8 @@ def main():
         print(json.dumps(report), flush=True)
     else:
         print_report(report)
-    save_private(snapshot_file, snapshot)
+    if not args.no_save:
+        save_private(snapshot_file, snapshot)
 
 
 if __name__ == "__main__":

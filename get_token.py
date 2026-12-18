@@ -10,7 +10,7 @@ from urllib.parse import urljoin, urlsplit
 
 import requests
 
-from moodle_overview import HOME, load, save_private
+from moodle_overview import HOME, default_url, load, save_private
 
 
 class Page(HTMLParser):
@@ -174,8 +174,11 @@ def get_token(base):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--url", required=True)
-    base = p.parse_args().url.rstrip("/")
+    p.add_argument("--url", default=default_url())
+    url = p.parse_args().url
+    if not url:
+        sys.exit("No Moodle address. Use --url, set MOODLE_URL or run setup.py.")
+    base = url.rstrip("/")
     token = get_token(base)
     tokens = load(HOME / "token.json")
     tokens[base] = token
