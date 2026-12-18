@@ -13,6 +13,8 @@ docker info >/dev/null 2>&1 || { echo "Cannot talk to Docker. Is your user in th
 
 if [[ ! -f .env ]]; then
   TZ_NAME=$(timedatectl show -p Timezone --value 2>/dev/null || cat /etc/timezone 2>/dev/null || echo Europe/Berlin)
+  case $TZ_NAME in UTC|Etc/UTC) TZ_NAME=Europe/Berlin;; esac  # servers often run in UTC
+  read -r -p "Time zone for the dates in the e-mails [$TZ_NAME]: " TZ_IN; TZ_NAME=${TZ_IN:-$TZ_NAME}
   printf 'PUID=%s\nPGID=%s\nTZ=%s\n' "$(id -u)" "$(id -g)" "$TZ_NAME" > .env
   echo "Created .env (user $(id -u):$(id -g), time zone $TZ_NAME)."
 fi
