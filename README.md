@@ -1,1 +1,24 @@
-# MoodleChecker
+# Moodle overview
+
+Checks your starred Moodle courses and e-mails you what is due and what changed.
+Settings, token and snapshot live in `data/` (and `.env`). Never commit them.
+
+## Install (Linux server with Docker)
+
+    git clone <your-repo-url> /opt/moodle-overview
+    cd /opt/moodle-overview
+    ./install.sh        # or: bash install.sh, if you get "permission denied"
+
+After an update: `git pull`, then `docker compose build`.
+
+## Settings files (created by setup.py, can be edited by hand)
+
+`data/.moodle_overview/moodle_url` is one line with the Moodle address.
+`data/.moodle_overview/notify.json`:
+
+    {"language": "en", "email": {"api_key": "re_...", "to": "you@example.com"}}
+
+## Other commands
+
+    docker compose run --rm moodle python get_token.py        # new token
+    docker compose run --rm moodle python snapshot_tool.py    # edit snapshot (tests)

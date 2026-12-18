@@ -1,0 +1,17 @@
+services:
+  moodle:
+    build: .
+    image: moodle-overview
+    user: "${PUID:-1000}:${PGID:-1000}"
+    environment:
+      MOODLE_URL: ${MOODLE_URL:-}
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
