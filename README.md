@@ -5,7 +5,7 @@ Settings, token and snapshot live in `data/` (and `.env`). Never commit them.
 
 ## Install (Linux server with Docker)
 
-    git clone <your-repo-url> /opt/moodle-overview
+    git clone https://github.com/LegacyLightStudios/MoodleChecker.git /opt/moodle-overview
     cd /opt/moodle-overview
     ./install.sh        # or: bash install.sh, if you get "permission denied"
 
