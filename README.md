@@ -32,13 +32,17 @@ data, it never changes anything. It runs in a Docker container on your Linux ser
 
 ## Install
 
-    git clone https://github.com/LegacyLightStudios/MoodleChecker.git /opt/moodle-overview
-    cd /opt/moodle-overview
+Go to the folder where you want to keep the program (for example your home folder or a
+folder for your services), then:
+
+    git clone https://github.com/LegacyLightStudios/MoodleChecker.git moodle-overview
+    cd moodle-overview
     ./install.sh
 
-(If you get "permission denied", run `bash install.sh`. If `/opt` needs root, clone with
-`sudo` and then `sudo chown -R $USER /opt/moodle-overview`; you can also use any other
-folder.)
+If you get "permission denied", run `bash install.sh`. The program, its settings and
+its data all stay inside this one folder. Do not move the folder after the installation:
+the cron job contains its path. If you have to move it, run `./install.sh` again from
+the new place (it replaces the old cron job).
 
 The installer asks, in this order:
 
@@ -76,7 +80,7 @@ into `data/log.txt` and see Troubleshooting.
 
 ## Commands
 
-Run all of them in the install folder.
+Run all of them inside the folder you cloned (`moodle-overview`).
 
 | Task | Command |
 |---|---|
@@ -130,7 +134,7 @@ time zone (`timedatectl`).
 
 ## Updating
 
-    cd /opt/moodle-overview
+    cd moodle-overview        # the folder you installed into
     git pull
     docker compose build
 
@@ -162,7 +166,7 @@ Your settings, token and snapshot in `data/` are not touched.
 ## Uninstall
 
     crontab -e                       # delete the line containing "docker compose run --rm -T moodle"
-    cd /opt/moodle-overview
+    cd moodle-overview               # the folder you installed into
     docker compose down
     docker image rm moodle-overview
     cd .. && rm -rf moodle-overview  # also deletes your settings and token
